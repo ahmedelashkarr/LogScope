@@ -1,0 +1,863 @@
+{
+  "info": {
+    "_postman_id": "62208c5c-2327-4a0e-89c6-cba60eb6bef8",
+    "name": "LogScope Api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29992817"
+  },
+  "item": [
+    {
+      "name": "v0",
+      "item": [
+        {
+          "name": "global api",
+          "item": [
+            {
+              "name": "boxes Home page info",
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {}
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/home/boxes",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "home",
+                    "boxes"
+                  ]
+                },
+                "description": "Request total logs, Error Rate, Avg Respnse Time and Number of Active Services boxes in home page"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "token",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/home/boxes",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "home",
+                        "boxes"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"response\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\": {\n        \"totalLogs\" : {\n        \"count\" : 100,\n        \"lastHourInfo\" : {\n            \"precentage\" : \"12.5%\",\n            \"arrow\" : \"up\"\n        }\n    },\n    \"errorRate\" : {\n        \"precentageOfTotalLogs\" :\"12.5%\",\n        \"lastHourInfo\" :{\n            \"precentage\" : \"2.5%\",\n            \"arrow\" : \"down\"\n        }\n    },\n    \"avgResponseTime\": {\n        \"value\": \"1.2 seconds\",\n        \"lastHourInfo\" :{\n            \"precentage\" : \"2.5%\",\n            \"arrow\" : \"down\"\n        }\n    },\n    \"activeServices\": {\n        \"numberOfActiveServices\": 10,\n        \"totalServices\": 12\n        }\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "boxes System Metrics info",
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {}
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/system-metrics/boxes",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "system-metrics",
+                    "boxes"
+                  ]
+                },
+                "description": "Request total logs, Error Rate, Avg Respnse Time and Number of Active Services boxes in home page"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/system-metrics/boxes",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "system-metrics",
+                        "boxes"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"response\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\": {\n        \"avgCpu\" : {\n        \"precentage\" : \"50%\"\n    },\n    \"memoryUsage\" : {\n        \"used\" :\"12.5 GB\",\n        \"total\" : \"25 GB\"\n    },\n    \"networkI/O\": {\n        \"inbound\": \"100 MB\",\n        \"outbound\": \"50 MB\"\n    },\n    \"requestPerMin\": {\n            \"value\":\"79.5K/min\"        \n        }\n    }\n}"
+                }
+              ]
+            }
+          ],
+          "description": "Main Dashboard"
+        },
+        {
+          "name": "graphs",
+          "item": [
+            {
+              "name": "Avg Response Time Graph",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/graphs/avg-response-time",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "graphs",
+                    "avg-response-time"
+                  ]
+                },
+                "description": "Avg Response Time Graph Data for every 4 hours"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/graphs/lavg-response-time",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "graphs",
+                        "lavg-response-time"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\" : {\n        \"p50\": [\n            {\"00:00\": 18},\n            {\"04:00\": 112},\n            {\"08:00\": 115},\n            {\"12:00\": 118},\n            {\"16:00\": 210},\n            {\"20:00\": 212}\n        ],\n        \"p95\": [\n            {\"00:00\": 51},\n            {\"04:00\": 17},\n            {\"08:00\": 19},\n            {\"12:00\": 111},\n            {\"16:00\": 131},\n            {\"20:00\": 114}\n        ],\n        \"p99\": [\n            {\"00:00\": 13},\n            {\"04:00\": 14},\n            {\"08:00\": 16},\n            {\"12:00\": 16},\n            {\"16:00\": 16},\n            {\"20:00\": 16}\n        ]\n    }\n    \n}"
+                }
+              ]
+            },
+            {
+              "name": "Request Throughput Graph",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/graphs/request-throughput",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "graphs",
+                    "request-throughput"
+                  ]
+                },
+                "description": "Avg Response Time Graph Data for every 4 hours"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/graphs/request-throughput",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "graphs",
+                        "request-throughput"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\" : {\n        \"numberOfRequests\": [\n        {\"00:00\": 18},\n        {\"04:00\": 112},\n        {\"08:00\": 115},\n        {\"12:00\": 118},\n        {\"16:00\": 210},\n        {\"20:00\": 212}\n    ]\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CPU Usage Graph",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/graphs/cpu-usage",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "graphs",
+                    "cpu-usage"
+                  ]
+                },
+                "description": "Avg Response Time Graph Data for every 4 hours"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/graphs/cpu-usage",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "graphs",
+                        "cpu-usage"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\" : {\n        \"cpuUsage\": [\n        {\"00:00\": 18},\n        {\"04:00\": 11},\n        {\"08:00\": 15},\n        {\"12:00\": 18},\n        {\"16:00\": 20},\n        {\"20:00\": 82}\n    ]\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "log level Graph",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/graphs/log-levels",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "graphs",
+                    "log-levels"
+                  ]
+                },
+                "description": "log level Graph Data for every 4 hours"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "token",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/graphs/log-levels",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "graphs",
+                        "log-levels"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\": {\n        \"error\" : [\n        {\"00:00\" : 8},\n        {\"04:00\": 12},\n        {\"08:00\": 15},\n        {\"12:00\": 18},\n        {\"16:00\": 20},\n        {\"20:00\": 22}\n        ],\n        \"warning\": [\n            {\"00:00\" : 5},\n            {\"04:00\": 7},\n            {\"08:00\": 9},\n            {\"12:00\": 11},\n            {\"16:00\": 13},\n            {\"20:00\": 14}\n        ],\n        \"info\": [\n            {\"00:00\" : 3},\n            {\"04:00\": 4},\n            {\"08:00\": 6},\n            {\"12:00\": 6},\n            {\"16:00\": 6},\n            {\"20:00\": 6}\n        ]\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Network Traffic Graph",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/graphs/network-traffic",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "graphs",
+                    "network-traffic"
+                  ]
+                },
+                "description": "log level Graph Data for every 4 hours"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "token",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/graphs/network-traffic",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "graphs",
+                        "network-traffic"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\": {\n        \"inbound\" : [\n        {\"00:00\" : 8},\n        {\"04:00\": 12},\n        {\"08:00\": 15},\n        {\"12:00\": 18},\n        {\"16:00\": 20},\n        {\"20:00\": 22}\n        ],\n        \"outbound\": [\n            {\"00:00\" : 5},\n            {\"04:00\": 7},\n            {\"08:00\": 9},\n            {\"12:00\": 11},\n            {\"16:00\": 13},\n            {\"20:00\": 14}\n        ]\n        \n    }\n}"
+                }
+              ]
+            }
+          ],
+          "description": "All Graphs data"
+        },
+        {
+          "name": "logs",
+          "item": [
+            {
+              "name": "Get recent logs",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/logs",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "logs"
+                  ]
+                },
+                "description": "Get all logs"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/logs",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "logs"
+                      ]
+                    }
+                  },
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\" : [\n        {\n            \"timestamp\": \"2026-02-13 14:32:45\",\n            \"level\": \"INFO\",\n            \"service\": \"log-service\",\n            \"message\": \"This is an informational message.\",\n            \"traceId\" : \"1234567890abcdef\"\n        },\n        {\n            \"timestamp\": \"2026-02-13 14:32:45\",\n            \"level\": \"WARNING\",\n            \"service\": \"auth-service\",\n            \"message\": \"This is an warning message.\",\n            \"traceId\" : \"1234567890abcdef\"\n        },\n        {\n            \"timestamp\": \"2026-02-13 14:32:45\",\n            \"level\": \"ERROR\",\n            \"service\": \"payment-service\",\n            \"message\": \"This is an ERROR message.\",\n            \"traceId\" : \"1234567890abcdef\"\n        }\n    ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "search logs",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "value",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/logs/search?paramaters=ex",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "logs",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "paramaters",
+                      "value": "ex"
+                    }
+                  ]
+                },
+                "description": "Get all logs"
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/logs",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "logs"
+                      ]
+                    }
+                  },
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\" : [\n        {\n            \"timestamp\": \"2026-02-13 14:32:45\",\n            \"level\": \"INFO\",\n            \"service\": \"log-service\",\n            \"message\": \"This is an informational message.\",\n            \"traceId\" : \"1234567890abcdef\"\n        },\n        {\n            \"timestamp\": \"2026-02-13 14:32:45\",\n            \"level\": \"WARNING\",\n            \"service\": \"auth-service\",\n            \"message\": \"This is an warning message.\",\n            \"traceId\" : \"1234567890abcdef\"\n        },\n        {\n            \"timestamp\": \"2026-02-13 14:32:45\",\n            \"level\": \"ERROR\",\n            \"service\": \"payment-service\",\n            \"message\": \"This is an ERROR message.\",\n            \"traceId\" : \"1234567890abcdef\"\n        }\n    ]\n}"
+                }
+              ]
+            }
+          ],
+          "description": "Logs Api"
+        },
+        {
+          "name": "auth",
+          "item": [
+            {
+              "name": "login",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\" : \"ahmedelashkar243@gmail.com\",\n    \"password\": \"12345678\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{logScopeUrl}}/auth/login",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"email\" : \"ahmedelashkar243@gmail.com\",\n    \"password\": \"12345678\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{logScopeUrl}}/auth/login",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"User logged in successfully\",\n    \"data\": {\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0\",\n        \"user\": {\n            \"id\": 12345,\n            \"name\": \"John Doe\",\n            \"email\": \"john.doe@example.com\"\n        }\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "logout",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\" : \"ahmedelashkar243@gmail.com\",\n    \"password\": \"12345678\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{logScopeUrl}}/auth/logout",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"token\": \"abcdefg\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{logScopeUrl}}/auth/login",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"User logged out successfully\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Service Metrics",
+          "item": [
+            {
+              "name": "Service Metrics",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "valuse",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{logScopeUrl}}/dashboard/service-metrics",
+                  "host": [
+                    "{{logScopeUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "service-metrics"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Service Metrics",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{logScopeUrl}}/dashboard/service-metrics",
+                      "host": [
+                        "{{logScopeUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "service-metrics"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"status\": \"success\",\n    \"message\": \"Data retrieved successfully\",\n    \"data\": [\n        {\n            \"service\": \"service1\",\n            \"metrics\": {\n                \"cpu_usage\": 20,\n                \"memory_usage\": 30,\n                \"requestsPerMin\": 40,\n                \"status\" :\"healthy\"\n            }\n        },\n        {\n            \"service\": \"service2\",\n            \"metrics\": {\n                \"cpu_usage\": 25,\n                \"memory_usage\": 35,\n                \"requestsPerMin\": 40,\n                \"status\" :\"warning\"\n            }\n        }\n    ]\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Version One"
+    }
+  ],
+  "variable": [
+    {
+      "key": "logScopeUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
