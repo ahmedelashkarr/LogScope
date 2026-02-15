@@ -17,8 +17,8 @@ This repository contains backend APIs, documentation, and supporting files.
 
 ## 🔗 Useful Links
 
-- Postman Collection: [Download Collection](./postman/collection.json)
-- API Documentation: [Docs Folder](./docs/)
+- Postman Collection: [Collection and its README file](./docs/ApiDesign/v0/postman/)
+- Functional and Non-FunctionalRequirement: [FR and NFR File](./docs/FunctionalAndNon-functional/README.md) 
 - UI : [UI file](./UI/README.md) 
 
 ---
@@ -33,7 +33,7 @@ Included:
 - Non-Functional Requirements (NFR)
 
 📌 Files Added:
-- [FR & NFR Document](./docs/FunctionalAndNon-functiona/README.md)
+- [FR & NFR Document6](./docs/FunctionalAndNon-functional/README.md)
 
 ---
 
